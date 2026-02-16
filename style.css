@@ -1,0 +1,177 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* мягкий живой градиент вместо облаков */
+  background: linear-gradient(135deg, #f9f6fb, #f3ecff, #eef4ff);
+  background-size: 300% 300%;
+  animation: bgMove 12s ease infinite;
+
+  transition: background 2s ease;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🌸 Container */
+.container {
+  width: 600px;
+  max-width: 90%;
+  padding: 50px;
+  text-align: center;
+
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(20px);
+
+  border-radius: 35px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+  border: 2px solid rgba(216, 213, 213, 0.5);
+
+  transition: all 0.5s;
+}
+
+/* 🌸 Title */
+.title {
+  margin-bottom: 25px;
+  color: #8a6fa8;
+  font-weight: 500;
+  font-size: 28px;
+}
+
+/* 🌸 Progress bar */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #eee6f8;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e4c6f9, #c6d8ff);
+  transition: width 0.4s ease;
+}
+
+/* 🌸 Statement */
+.statement {
+  font-size: 20px;
+  margin-bottom: 40px;
+  color: #5c5470;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* 🌸 Options */
+.answers {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.option {
+  flex: 1;
+  padding: 14px;
+  border-radius: 30px;
+  border: 2px solid rgba(237, 231, 231, 0.5);
+  background: #f2eafc;
+  color: #6e5f87;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+.option:hover {
+  background: #e6d9fa;
+  transform: translateY(-3px);
+}
+
+.option.active {
+  background: #d6c6f0;
+  box-shadow: 0 0 25px rgba(200, 170, 255, 0.6);
+  transform: scale(1.05);
+}
+
+/* 🌸 Next Button */
+#nextBtn {
+  padding: 12px 35px;
+  border-radius: 30px;
+  border:2px solid rgba(237, 231, 231, 0.5);
+  background: #e4d7f5;
+  color: #5c5470;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#nextBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#nextBtn:hover:not(:disabled) {
+  background: #d6c6f0;
+  transform: scale(1.05);
+}
+
+/* 🌸 Result styling */
+.result-title {
+  font-size: 26px;
+  color: #8a6fa8;
+  margin-bottom: 20px;
+}
+
+.result-text {
+  font-size: 18px;
+  color: #5c5470;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+  margin-bottom: 25px;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.restart-btn {
+  padding: 12px 30px;
+  border-radius: 25px;
+  border: none;
+  background: #e4d7f5;
+  color: #5c5470;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.restart-btn:hover {
+  background: #d6c6f0;
+  transform: scale(1.05);
+}
+
+/* 🌈 Final backgrounds per profile */
+body.final-quiet {
+  background: linear-gradient(135deg, #d6e4ff, #f0f4ff);
+}
+
+body.final-gentle {
+  background: linear-gradient(135deg, #ffd6e8, #f6e8fc);
+}
+
+body.final-soft {
+  background: linear-gradient(135deg, #ffe4d6, #fbe6f0);
+}
